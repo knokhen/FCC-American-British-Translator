@@ -163,4 +163,38 @@ suite("Unit Tests", () => {
       done();
     });
   });
+  suite("Highlight", () => {
+    test("Highlight translation in Mangoes are my favorite fruit.", (done) => {
+      assert.include(
+        translator.americanToBritish("Mangoes are my favorite fruit."),
+        '<span class="highlight">favourite</span>',
+      );
+      done();
+    });
+    test("Highlight translation in I ate yogurt for breakfast.", (done) => {
+      assert.include(
+        translator.americanToBritish("I ate yogurt for breakfast."),
+        '<span class="highlight">yoghurt</span>',
+      );
+      done();
+    });
+    test("Highlight translation in We watched the footie match for a while.", (done) => {
+      assert.include(
+        translator.britishToAmerican(
+          "We watched the footie match for a while.",
+        ),
+        '<span class="highlight">soccer</span>',
+      );
+      done();
+    });
+    test("Highlight translation in Paracetamol takes up to an hour to work.", (done) => {
+      assert.include(
+        translator.britishToAmerican(
+          "Paracetamol takes up to an hour to work.",
+        ),
+        '<span class="highlight">Tylenol</span>',
+      );
+      done();
+    });
+  });
 });
